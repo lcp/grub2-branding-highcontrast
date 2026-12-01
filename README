@@ -1,0 +1,93 @@
+=================================================
+GRUB2 High-Contrast Low-Vision Accessible Theme
+=================================================
+
+Introduction
+------------
+This is a high-contrast, pure monochromatic theme for the GRUB 2 bootloader
+graphical menu (gfxmenu), specifically engineered for people with low vision
+(visual acuity between 20/70 and 20/200, macular degeneration, cataracts) and
+high-glare environments.
+
+Key Design Elements
+-------------------
+1. Pure Monochrome 21:1 Contrast:
+   The theme uses a solid black background (#000000) and pure white typography
+   and borders (#FFFFFF) across all interface elements, achieving the maximum
+   possible contrast ratio on digital screens.
+
+2. Inverted Selection Highlight:
+   Unselected boot options are rendered as white text on a black background.
+   The currently selected item is rendered with full polarity inversion: black
+   text on a solid pure white highlight box (select_c.png), providing an
+   instant focus cue that is 100% color-blind neutral.
+
+3. Large Typography:
+   Titles are displayed in 32pt bold, boot entries in 24pt bold, and timeout
+   notifications in 18pt bold. These sizes produce physical glyph heights of
+   6 mm to 8 mm on standard 1080p desktop monitors.
+
+4. Spacious Row Layout:
+   Entries use an expanded row height of 56px and 10px spacing between rows to
+   prevent visual crowding and protect against glyph clipping.
+
+5. Decoupled Progress Bar:
+   The dynamic countdown notification is placed in a dedicated label above the
+   progress bar to eliminate contrast collisions, while the progress bar itself
+   animates using crisp, native vector rectangles.
+
+
+Files Included in Release
+-------------------------
+theme.txt           Main theme definition file for GRUB gfxmenu.
+select_c.png        24-bit Truecolor RGB (16x16) pure white highlight slice.
+dejavu-bold-32.pf2  PFF2 font for the screen title (32pt bold).
+dejavu-bold-24.pf2  PFF2 font for boot menu entries and selection (24pt bold).
+dejavu-bold-18.pf2  PFF2 font for timeout text, footer, and terminal (18pt bold).
+COPYING             Full text of the CC-BY-SA-3.0 license.
+README              This documentation file.
+
+
+Font Regeneration
+-----------------
+Pre-rendered PFF2 bitmap fonts (.pf2) are already included in this release.
+If you need to regenerate them from TrueType source fonts, use grub-mkfont
+(or grub2-mkfont):
+
+  grub-mkfont -s 32 -o dejavu-bold-32.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
+  grub-mkfont -s 24 -o dejavu-bold-24.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
+  grub-mkfont -s 18 -o dejavu-bold-18.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
+
+
+Installation
+------------
+1. Extract or copy the theme files into your system's GRUB themes directory:
+
+     sudo mkdir -p /boot/grub/themes/high-contrast
+     sudo cp * /boot/grub/themes/high-contrast/
+
+2. In /etc/default/grub, configure:
+
+     GRUB_THEME="/boot/grub/themes/high-contrast/theme.txt"
+     GRUB_GFXMODE="1920x1080,1024x768,auto"
+
+3. Rebuild your GRUB configuration:
+
+     sudo grub-mkconfig -o /boot/grub/grub.cfg
+     (or 'sudo update-grub' on Debian/Ubuntu)
+
+
+Testing with grub-emu
+---------------------
+You can test and inspect the theme inside an SDL2 window without rebooting:
+
+  grub-emu -d /path/to/high-contrast
+
+
+Copyright and Licensing
+-----------------------
+This work is licensed under the Creative Commons Attribution-ShareAlike 3.0
+Unported License (CC-BY-SA-3.0).
+
+Please see the license.txt file for the full legal text of the license, or visit:
+http://creativecommons.org/licenses/by-sa/3.0/

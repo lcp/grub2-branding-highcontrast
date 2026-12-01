@@ -1,5 +1,6 @@
 =================================================
 GRUB2 High-Contrast Low-Vision Accessible Theme
+Version: 0.1.0
 =================================================
 
 Introduction
@@ -22,14 +23,17 @@ Key Design Elements
    text on a solid pure white highlight box (select_c.png), providing an
    instant focus cue that is 100% color-blind neutral.
 
-3. Large Typography:
-   Titles are displayed in 32pt bold, boot entries in 24pt bold, and timeout
-   notifications in 18pt bold. These sizes produce physical glyph heights of
-   6 mm to 8 mm on standard 1080p desktop monitors.
+3. Standard & Native 4K / HiDPI Profiles:
+   Two dedicated profiles are provided to ensure consistent physical font sizes
+   across both standard and high-density screens:
+   - Standard Profile (theme.txt): Optimized for 1080p / 720p displays with
+     32pt title, 24pt menu entries, 18pt timer, and 56px row height.
+   - HiDPI / 4K Profile (theme-4k.txt): Optimized for 3840x2160 / 2560x1440
+     displays with 64pt title, 48pt menu entries, 36pt timer, and 112px row height.
 
 4. Spacious Row Layout:
-   Entries use an expanded row height of 56px and 10px spacing between rows to
-   prevent visual crowding and protect against glyph clipping.
+   Expanded row heights and generous item padding prevent visual crowding and
+   protect against glyph clipping of large font descenders.
 
 5. Decoupled Progress Bar:
    The dynamic countdown notification is placed in a dedicated label above the
@@ -39,24 +43,35 @@ Key Design Elements
 
 Files Included in Release
 -------------------------
-theme.txt           Main theme definition file for GRUB gfxmenu.
+theme.txt           Standard profile (1080p/720p) definition for GRUB gfxmenu.
+theme-4k.txt        HiDPI profile (3840x2160/2560x1440) for GRUB gfxmenu.
 select_c.png        24-bit Truecolor RGB (16x16) pure white highlight slice.
-dejavu-bold-32.pf2  PFF2 font for the screen title (32pt bold).
-dejavu-bold-24.pf2  PFF2 font for boot menu entries and selection (24pt bold).
-dejavu-bold-18.pf2  PFF2 font for timeout text, footer, and terminal (18pt bold).
+dejavu-bold-32.pf2  Standard title font (32pt bold).
+dejavu-bold-24.pf2  Standard menu entries font (24pt bold).
+dejavu-bold-18.pf2  Standard timer, footer, and terminal font (18pt bold).
+dejavu-bold-64.pf2  HiDPI 4K title font (64pt bold).
+dejavu-bold-48.pf2  HiDPI 4K menu entries font (48pt bold).
+dejavu-bold-36.pf2  HiDPI 4K timer, footer, and terminal font (36pt bold).
 COPYING             Full text of the CC-BY-SA-3.0 license.
+create-files.sh     Helper script to regenerate fonts and the highlight slice.
 README              This documentation file.
 
 
 Font Regeneration
 -----------------
 Pre-rendered PFF2 bitmap fonts (.pf2) are already included in this release.
-If you need to regenerate them from TrueType source fonts, use grub-mkfont
-(or grub2-mkfont):
+If you need to regenerate them from TrueType source fonts, run create-files.sh
+or use grub-mkfont (or grub2-mkfont):
 
+  # Standard profile (1080p)
   grub-mkfont -s 32 -o dejavu-bold-32.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
   grub-mkfont -s 24 -o dejavu-bold-24.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
   grub-mkfont -s 18 -o dejavu-bold-18.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
+
+  # HiDPI profile (4K)
+  grub-mkfont -s 64 -o dejavu-bold-64.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
+  grub-mkfont -s 48 -o dejavu-bold-48.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
+  grub-mkfont -s 36 -o dejavu-bold-36.pf2 /usr/share/fonts/truetype/DejaVuSans-Bold.ttf
 
 
 Installation
@@ -66,10 +81,15 @@ Installation
      sudo mkdir -p /boot/grub/themes/high-contrast
      sudo cp * /boot/grub/themes/high-contrast/
 
-2. In /etc/default/grub, configure:
+2. In /etc/default/grub, configure the desired profile:
 
+   For standard 1080p displays:
      GRUB_THEME="/boot/grub/themes/high-contrast/theme.txt"
      GRUB_GFXMODE="1920x1080,1024x768,auto"
+
+   For native 4K / HiDPI displays:
+     GRUB_THEME="/boot/grub/themes/high-contrast/theme-4k.txt"
+     GRUB_GFXMODE="3840x2160,2560x1440,auto"
 
 3. Rebuild your GRUB configuration:
 
@@ -79,9 +99,14 @@ Installation
 
 Testing with grub-emu
 ---------------------
-You can test and inspect the theme inside an SDL2 window without rebooting:
+You can test and inspect either profile inside an SDL2 window:
 
-  grub-emu -d /path/to/high-contrast
+  # Test standard 1080p profile:
+  grub-emu -d /boot/grub/themes/high-contrast
+
+  # Or preview specific themes interactively in grub-emu shell:
+  set theme=/boot/grub/themes/high-contrast/theme-4k.txt
+  terminal_output gfxterm
 
 
 Copyright and Licensing

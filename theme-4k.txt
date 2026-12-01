@@ -1,0 +1,82 @@
+# High Contrast Theme for GRUB (Low-Vision Accessible, Native 4K / HiDPI Profile)
+
+# Global Settings
+desktop-color: "#000000"
+title-text: "BOOT MENU"
+title-font: "DejaVu Sans Bold 64"
+title-color: "#FFFFFF"
+
+# Terminal Box Configuration
+terminal-font: "DejaVu Sans Bold 36"
+terminal-left: "5%"
+terminal-top: "5%"
+terminal-width: "90%"
+terminal-height: "90%"
+terminal-border: "4"
+
+# Main Boot Menu (2x scaled metrics for 4K / 3840x2160)
++ boot_menu {
+    left = 10%
+    top = 16%
+    width = 80%
+    height = 58%
+
+    # High-visibility 48pt bold text for HiDPI
+    item_font = "DejaVu Sans Bold 48"
+    item_color = "#FFFFFF"
+
+    # Selected row: Inverted black text on pure white highlight
+    selected_item_font = "DejaVu Sans Bold 48"
+    selected_item_color = "#000000"
+    selected_item_pixmap_style = "select_*.png"
+
+    # 2x scaled row metrics for native 4K displays
+    item_height = 112
+    item_padding = 24
+    item_spacing = 20
+
+    # Icons configuration (scaled for 4K row height)
+    icon_width = 72
+    icon_height = 72
+    icon_offset = 24
+    item_icon_space = 32
+
+    scrollbar = false
+}
+
+# Timeout Countdown Notification Text (Dedicated label above the bar)
++ label {
+    id = "__timeout__"
+    left = 10%
+    top = 76%
+    width = 80%
+    height = 56
+    text = "Booting automatically in %d seconds..."
+    align = "center"
+    font = "DejaVu Sans Bold 36"
+    color = "#FFFFFF"
+}
+
+# Timeout Progress Bar (Pure white geometric fill, 2x scaled height)
++ progress_bar {
+    id = "__timeout__"
+    left = 10%
+    top = 82%
+    width = 80%
+    height = 36
+    fg_color = "#FFFFFF"
+    bg_color = "#222222"
+    border_color = "#FFFFFF"
+}
+
+# Footer Keymap Help
++ label {
+    left = 0
+    top = 100%-80
+    width = 100%
+    height = 70
+    text = "@KEYMAP_MIDDLE@"
+    align = "center"
+    font = "DejaVu Sans Bold 36"
+    color = "#FFFFFF"
+}
